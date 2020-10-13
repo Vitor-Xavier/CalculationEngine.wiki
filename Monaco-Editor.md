@@ -40,6 +40,8 @@ Apresenta sugestões de trechos de código, variáveis, constantes globais e fun
 
 Através do clique do botão direito do mouse é possível abrir o menu de contexto do editor, que apresenta alguns atalhos para comandos comuns.
 
+![Menu Contexto](https://github.com/Vitor-Xavier/CalculationEngine/blob/master/docs/media/MenuContexto.png?raw=true "Menu de Contexto")
+
 ### Definição de Parâmetro
 
 Ao digitar uma chamada de função, na inserção dos caracteres '(' e ',', irá se abrir a definição de parâmetro para a função sendo chamada, apresentando o parâmetro a ser informado e sua breve descrição, conforme imagem abaixo.
