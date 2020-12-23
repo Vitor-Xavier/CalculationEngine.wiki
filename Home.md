@@ -813,26 +813,29 @@ var total = _CONTSE(ls, Valor > 10);
 
 ### _CARACTERISTICA
 
-A função `_CARACTERISTICA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro `valor_fator_caracteristica`, das características gerais do sistema.
+A função `_CARACTERISTICA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro `campo`, das características gerais do sistema.
 
 ```csharp
-_CARACTERISTICA(descricao_caracteristica, codigo_caracteristica, valor_fator_caracteristica [, exercicio_caracteristica])
+_CARACTERISTICA(descricao, codigo, campo [, exercicio])
 ```
 
 Parâmetros:
 
-`descricao_caracteristica` Descrição da característica.
+`descricao` Descrição da característica.
 
-`codigo_caracteristica` Código da característica.
+`codigo` Código da característica.
 
-`valor_fator_caracteristica` Campo a se extrair o conteúdo. (VALOR ou FATOR)
+`campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
 
-`exercicio_caracteristica` (Opcional) Exercício da característica.
+`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o execício atual.
 
 Exemplo:
 
 ```csharp
+// Informando exercício
 var esgoto = _CARACTERISTICA("ESGOTO", "01", "Valor", 2019);
+// Ou sem informar o exercício
+var esgotoAtual = _CARACTERISTICA("ESGOTO", "01", "Valor");
 ```
 
 ### _PARAMETRO
@@ -840,21 +843,24 @@ var esgoto = _CARACTERISTICA("ESGOTO", "01", "Valor", 2019);
 A função `_PARAMETRO`, através de consulta a base de dados retorna o conteúdo da coluna valor do Parâmetro Valor associado ao parâmetro informado.
 
 ```csharp
-_PARAMETRO(nome, exercicio [, codigo])
+_PARAMETRO(nome, codigo [, exercicio])
 ```
 
 Parâmetros:
 
 `text` Nome do parâmetro.
 
-`exercicio` Exercício referente ao parâmetro.
+`codigo`  Código do valor do parâmetro.
 
-`codigo` (Opcional) Código do valor do parâmetro.
+`exercicio` (Opcional) Exercício referente ao parâmetro, caso não informado utiliza o execício atual.
 
 Exemplo:
 
 ```csharp
+// Informando exercício
 lista parametros = _PARAMETRO("ReferenciaBaixaFebrabanMovCxIt", 2019);
+// Ou sem informar o exercício
+lista parametrosAtual = _PARAMETRO("ReferenciaBaixaFebrabanMovCxIt");
 ```
 
 ### _CARACTERISTICATABELA
@@ -862,7 +868,7 @@ lista parametros = _PARAMETRO("ReferenciaBaixaFebrabanMovCxIt", 2019);
 A função `_CARACTERISTICATABELA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator da característica da tabela informada.
 
 ```csharp
-_CARACTERISTICATABELA(tabela, descricao, coluna, exercicio [, campo])
+_CARACTERISTICATABELA(tabela, descricao, coluna, campo [, exercicio])
 ```
 
 Parâmetros:
@@ -871,44 +877,50 @@ Parâmetros:
 
 `descricao` Descrição da característica.
 
-`coluna` Coluna da característica.
+`coluna` Coluna de junção da tabela principal com a tabela de característica.
 
-`exercicio` Exercício da característica.
+`campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
 
-`campo` (Opcional) Campo a se extrair o conteúdo. (VALOR ou FATOR)
+`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o execício atual.
 
 Exemplo:
 
 ```csharp
-lista caracteristicas = _CARACTERISTICATABELA("FisicoCaracteristicas", "Descricao", "Coluna", 2019, "VALOR");
+// Informando exercício
+var caracteristicas = _CARACTERISTICATABELA("FisicoCaracteristicas", "Planta de Valor Terreno", "IdFisico", "VALOR", 2019);
+// Ou sem informar o exercício
+var caracteristicasAtual = _CARACTERISTICATABELA("FisicoCaracteristicas", "Planta de Valor Terreno", "IdFisico", "VALOR");
 ```
 
 ### _ATIVIDADETABELA
 
-A função `_ATIVIDADETABELA`, através de consulta a base de dados retorna o valor da Atividade da tabela informada.
+A função `_ATIVIDADETABELA`, retorna os valores requisitados, através de consulta da tabela Atividades, AtividadesVlrs e da tabela atividade de conexão informada.
 
 ```csharp
-_ATIVIDADETABELA(tabela, descricao, coluna, exercicio [, coluna_filtro] [, campos[]])
+_ATIVIDADETABELA(tabela, descricao, principal_join, atividade_tabela_join, atividade_join, [, exercicio], campos[])
 ```
-
-Parâmetros:
 
 `tabela` Tabela a consultar a atividade.
 
 `descricao` Descrição da atividade.
 
-`coluna` Coluna da atividade.
+`principal_join` Coluna da tabela pricipal para realizar a junção com a tabela de atividade.
 
-`exercicio` Exercício da atividade.
+`atividade_tabela_join` Coluna da tabela de atividade principal para realizar a junção com a tabela principal.
 
-`coluna_filtro` (Opcional) Coluna para realizar a filtragem.
+`atividade_join` Coluna de junção com a tabela Atividades.
 
-`campos` (Opcional) Lista de campos a se extrair o conteúdo.
+`exercicio` (Opcional) Exercício da atividade, caso não informado utiliza o execício atual.
+
+`campos` Lista de campos a se extrair o conteúdo, das tabelas Atividades, AtividadesVlrs e da tabela de atividade sendo pesquisada.
 
 Exemplo:
 
 ```csharp
-lista atividades = _ATIVIDADETABELA("CCMAtividades", "SERVIÇOS116", "ccm", 2019, "IdAtividade", ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
+// Informando exercício
+lista atividades = _ATIVIDADETABELA("CcmAtividades", "Atv Municipal", "ccm", "ccm", "IdAtividade", nulo, ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
+// OU sem informar o exercício
+lista atividadesAtual = _ATIVIDADETABELA("CcmAtividades", "Atv Municipal", "ccm", "ccm", "IdAtividade", ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
 ```
 
 ___
@@ -917,12 +929,33 @@ ___
 
 As constantes de suporte são valores referentes ao registro sendo processado, assim se uma fórmula é feita para o Setor Origem Imobiliário, por exemplo, terá disponível os valores de Fisico, FisicoAreas, FisicoOutros e FacesdaQuadra para realizar o cálculo, além dos resultados das fórmulas anteriores na ordem de execução, identificados por `@Roteiro` e valores externos referentes a execução identificados por `@Variavel`.
 
-Constantes de suporte são identificadas pelo caractere '@' no início do identificador.
+Constantes de suporte são identificadas pelo caractere '@' no início do identificador, e podem conter uma lista de dados, como por exemplo a utilização de dados de FisicoAreas no Setor Origem Imobiliário, já que um físico pode possuir diversas áreas associadas ao seu registro.
 
 Exemplo:
 
 ```csharp
 retorno @Fisico.AreaComum;
+```
+
+Exemplo como lista:
+
+```csharp
+var resultado = 0.25;
+var indice = 0;
+enquanto (indice < _CONT(@FisicoAreas)) {
+    se (@FisicoAreas[indice].Area < 100) {
+        resultado = @FisicoAreas[indice].Area;
+    }
+    indice++;
+}
+
+retorno resultado;
+```
+
+Exemplo com variável externa:
+
+```csharp
+retorno @Variavel.Teste;
 ```
 
 ___
