@@ -811,6 +811,27 @@ ls[2].Valor = 14;
 var total = _CONTSE(ls, Valor > 10);
 ```
 
+### _RETORNOVALOR
+
+A função `_RETORNOVALOR`, disponibiliza para o processamento pós execução o valor informado, junto a sua identificação, caso a mesma identificação seja utilizada nas fórmulas de um roteiro seu valor é sobrescrito pelo mais recente.
+
+```csharp
+_RETORNOVALOR(nome, valor)
+```
+
+Parâmetros:
+
+`nome` Identificação do valor.
+
+`valor` Valor a ser retornado.
+
+Exemplo:
+
+```csharp
+_RETORNOVALOR("Nome", @Contribuintes.Nome);
+retorno;
+```
+
 ### _CARACTERISTICA
 
 A função `_CARACTERISTICA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro `campo`, das características gerais do sistema.
@@ -827,7 +848,7 @@ Parâmetros:
 
 `campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
 
-`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o execício atual.
+`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o exercício atual.
 
 Exemplo:
 
@@ -852,7 +873,7 @@ Parâmetros:
 
 `codigo`  Código do valor do parâmetro.
 
-`exercicio` (Opcional) Exercício referente ao parâmetro, caso não informado utiliza o execício atual.
+`exercicio` (Opcional) Exercício referente ao parâmetro, caso não informado utiliza o exercício atual.
 
 Exemplo:
 
@@ -881,7 +902,7 @@ Parâmetros:
 
 `campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
 
-`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o execício atual.
+`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o exercício atual.
 
 Exemplo:
 
@@ -910,7 +931,7 @@ _ATIVIDADETABELA(tabela, descricao, principal_join, atividade_tabela_join, ativi
 
 `atividade_join` Coluna de junção com a tabela Atividades.
 
-`exercicio` (Opcional) Exercício da atividade, caso não informado utiliza o execício atual.
+`exercicio` (Opcional) Exercício da atividade, caso não informado utiliza o exercício atual.
 
 `campos` Lista de campos a se extrair o conteúdo, das tabelas Atividades, AtividadesVlrs e da tabela de atividade sendo pesquisada.
 
