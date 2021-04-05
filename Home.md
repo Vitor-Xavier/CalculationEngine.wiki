@@ -658,6 +658,27 @@ var numero = nulo;
 var valorNaoNulo = _NULO(numero, 9);
 ```
 
+### _TERNARIO
+
+A função `_TERNARIO`, avalia a condição do primeiro parâmetro e em caso positivo retorna o segundo parâmetro, caso contrário retorna o terceiro
+
+```csharp
+_TERNARIO(condicao, casoPositivo, casoNegativo)
+```
+
+Parâmetros:
+
+`condicao` Condição a ser avaliada.
+`casoPositivo` Valor caso a comparação seja verdadeira.
+`casoNegativo` Valor caso a comparação seja falsa.
+
+Exemplo:
+
+```csharp
+var numero = 10;
+var valorMinimo = _NULO(numero >= 10, numero, 10);
+```
+
 ### _SOMA
 
 A função `_SOMA`, recebe como parâmetro uma lista, e soma todos os valores da propriedade especificada da lista informada.
