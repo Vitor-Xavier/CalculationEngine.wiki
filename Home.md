@@ -655,7 +655,7 @@ Exemplo:
 
 ```csharp
 var numero = nulo;
-var valorNaoNulo = _NULO(numero, 9);
+var valorNaoNulo = _NULO(numero);
 ```
 
 ### _TERNARIO
