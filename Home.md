@@ -239,7 +239,7 @@ O operador de divisão `/` divide o operando à esquerda pelo operando à direit
 
 #### Operador de negação `!`
 
-O operador `!` calcula a negação lógica de seu operando. Ou seja, ele produz `verdadeiro`, se o operando for avaliado como `falso`, e `flso`, se o operando for avaliado como `verdadeiro`.
+O operador `!` calcula a negação lógica de seu operando. Ou seja, ele produz `verdadeiro`, se o operando for avaliado como `falso`, e `falso`, se o operando for avaliado como `verdadeiro`.
 
 #### Operador lógico E `&&`
 
@@ -961,15 +961,17 @@ Exemplo:
 ```csharp
 // Informando exercício
 lista atividades = _ATIVIDADETABELA("CcmAtividades", "Atv Municipal", "ccm", "ccm", "IdAtividade", nulo, ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
+var atividades = atividadesAtual[0]["CcmAtividades.Exercicio"];
 // OU sem informar o exercício
 lista atividadesAtual = _ATIVIDADETABELA("CcmAtividades", "Atv Municipal", "ccm", "ccm", "IdAtividade", ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
+var exercicio = atividadesAtual[0]["CcmAtividades.Exercicio"];
 ```
 
 ___
 
 ## Constantes de Suporte
 
-As constantes de suporte são valores referentes ao registro sendo processado, assim se uma fórmula é feita para o Setor Origem Imobiliário, por exemplo, terá disponível os valores de Fisico, FisicoAreas, FisicoOutros e FacesdaQuadra para realizar o cálculo, além dos resultados das fórmulas anteriores na ordem de execução, identificados por `@Roteiro` e valores externos referentes a execução identificados por `@Variavel`.
+As constantes de suporte são valores referentes ao registro sendo processado, assim se uma fórmula é feita para o Setor Origem Imobiliário, por exemplo, terá disponível os valores de Fisico, FisicoAreas, FisicoOutros, FacesdaQuadra e FacedaQuadraVlrs para realizar o cálculo, além dos resultados das fórmulas anteriores na ordem de execução, identificados por `@Roteiro` e valores externos referentes a execução identificados por `@Variavel`.
 
 Constantes de suporte são identificadas pelo caractere '@' no início do identificador, e podem conter uma lista de dados, como por exemplo a utilização de dados de FisicoAreas no Setor Origem Imobiliário, já que um físico pode possuir diversas áreas associadas ao seu registro.
 
