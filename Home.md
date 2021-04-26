@@ -721,7 +721,7 @@ lista ls = [];
 ls[0].Valor = 10;
 ls[1].Valor = 12;
 ls[2].Valor = 14;
-var soma = _SOMASE(ls.Valor, Valor > 10);
+var soma = _SOMASE(ls.Valor, x => x.Valor > 10);
 ```
 
 ### _MEDIA
@@ -829,7 +829,7 @@ lista ls = [];
 ls[0].Valor = 10;
 ls[1].Valor = 12;
 ls[2].Valor = 14;
-var total = _CONTSE(ls, Valor > 10);
+var total = _CONTSE(ls, x => x.Valor > 10);
 ```
 
 ### _RETORNOVALOR
@@ -855,17 +855,17 @@ retorno;
 
 ### _CARACTERISTICA
 
-A função `_CARACTERISTICA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro `campo`, das características gerais do sistema.
+A função _CARACTERISTICA, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro campo, das características gerais do sistema.
 
 ```csharp
-_CARACTERISTICA(descricao, codigo, campo [, exercicio])
+_CARACTERISTICA(descricao, modulo, campo [, exercicio])
 ```
 
 Parâmetros:
 
 `descricao` Descrição da característica.
 
-`codigo` Código da característica.
+`modulo` Modulo da característica.
 
 `campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
 
@@ -875,9 +875,9 @@ Exemplo:
 
 ```csharp
 // Informando exercício
-var esgoto = _CARACTERISTICA("ESGOTO", "01", "Valor", 2019);
+var esgoto = _CARACTERISTICA("ESGOTO", "Ccm", "Valor", 2019);
 // Ou sem informar o exercício
-var esgotoAtual = _CARACTERISTICA("ESGOTO", "01", "Valor");
+var esgotoAtual = _CARACTERISTICA("ESGOTO", "Ccm", "Valor");
 ```
 
 ### _PARAMETRO
