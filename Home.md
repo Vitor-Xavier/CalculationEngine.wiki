@@ -1002,6 +1002,46 @@ Exemplo com variável externa:
 retorno @Variavel.Teste;
 ```
 
+### Resultado de Fórmulas anteriores
+
+É possível também utilizar o resultado de fórmulas anteriores, para apurar o resultado da fórmula atual, onde o acesso é realizado através da palavra chave `@Roteiro`.
+
+Exemplo:
+
+Primeira Fórmula (`FormulaDecimal`):
+
+```csharp
+var resultado = 10.5;
+retorno resultado;
+```
+
+Segunda Fórmula:
+
+```csharp
+retorno @Roteiro.FormulaDecimal * 2;
+```
+
+Exemplo com retorno de lista:
+
+Primeira Fórmula (`FormulaLista`):
+
+```csharp
+lista resultado = [];
+resultado[0].Taxa = 2.1;
+resultado[1].Taxa = 3.4;
+resultado[2].Taxa = 4.3;
+retorno resultado;
+```
+
+Segunda Fórmula:
+
+```csharp
+var resultado = 0;
+se (_CONT(@Roteiro.FormulaLista) > 0) {
+    resultado = 10 * resultado[0].Taxa;
+}
+retorno resultado;
+```
 ___
 
 ## Referências
