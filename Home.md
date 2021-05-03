@@ -1038,7 +1038,7 @@ Segunda Fórmula:
 ```csharp
 var resultado = 0;
 se (_CONT(@Roteiro.FormulaLista) > 0) {
-    resultado = 10 * resultado[0].Taxa;
+    resultado = 10 * @Roteiro.FormulaLista[0].Taxa;
 }
 retorno resultado;
 ```
