@@ -1,12 +1,18 @@
-# Linguagem Cálculo
+# 🧮 Linguagem Cálculo Tributário
 
-## Introdução
+## 🔰 Introdução
 
-A linguagem do cálculo do Sistema Tributário foi arquitetada para auxiliar a computação de valores de tributos e taxas através da utilização da ferramenta ANTLR4, provendo funções e recursos específicos para facilitar o acesso a dados, em português e de forma simplificada.
+A linguagem do cálculo do Sistema Tributário foi arquitetada para auxiliar a computação de valores de tributos e taxas através da utilização da ferramenta ANTLR4, provendo funções e recursos específicos para facilitar o acesso a dados, com sintaxe em português e de forma simplificada.
 
-Pela estrutura definida, todas as fórmulas devem se encerrar com uma [instrução `retorno`](#Instrução-Retorno), e é possível declarar variáveis locais através da [instrução `var`](#Instrução-Var), sem a necessidade de definir um tipo, porém a declaração de listas se dá pelo uso da [instrução `lista`](#Instrução-Lista), além de instruções lógicas e de repetição e as funções definidas na linguagem presentes neste documento. 
+Se trata de uma linguagem simples, sem tipagem de variáveis, e com foco em disponibilizar recursos para facilitar o trabalho de implantação, contando com operações aritméticas e condicionais, instruções lógicas e de repetição, funções comuns para o tratamento de valores e específicas da regra do Sistema Tributário.
 
-O acesso a registros no banco de dados do Sistema Tributário, se decorre através do uso do caractere '@' seguido do nome da tabela, e então o caractere '.', e em seguida o nome da coluna, estrutura essa que pode sofrer alterações conforme o tipo de acesso realizado, representado no item de [constantes de suporte](#Constantes-de-Suporte).
+O sistema provém também acesso simplificado aos dados do registro em execução, que disponibiliza os dados através do uso do caractere '@' seguido do nome da tabela, e então o caractere '.', e em seguida o nome da coluna, estrutura essa que pode sofrer alterações conforme o tipo de acesso realizado, representado no item de [constantes de suporte](#Constantes-de-Suporte).
+
+Os demais itens neste documento descrevem as funcionalidades essenciais da linguagem de cálculo, com exemplos de sua utilização, dentre outros recursos.
+
+## 📑 Estrutura
+
+A estrutura definida para a linguagem de cálculo dita que todas as fórmulas devem se encerrar com uma [instrução `retorno`](#Instrução-Retorno), opcionalmente informando um valor de retorno, sendo assim, após esse nenhum comando será executado. Antes da finalização no entanto, é possível a utilização de todos os demais recursos definidos na linguagem presentes neste documento.
 
 Exemplo de estrutura simples de uma fórmula na linguagem de cálculo, utilizando comentários, variáveis locais, constantes de suporte, e uma estrutura lógica, além da instrução retorno, obrigatória:
 
@@ -24,7 +30,33 @@ se (@Fisico.AreaTerreno == tamanhoMaximo) {
 retorno resultado;
 ```
 
-## Palavras-chave
+## 🔤 Palavras-chave
+
+### Instrução Parâmetro
+
+Uma instrução `parametro` inclui um ou mais casos para comparação. Cada seção `parametro` contém uma ou mais instruções `caso`, e uma ou nenhuma instrução `padrao` seguidos por um bloco de uma ou mais instruções.
+Em uma instrução `parametro` pode conter qualquer quantidade de casos, no entanto dois casos não podem conter a mesma expressão. No exemplo abaixo a única correspondência ocorre no terceiro caso, e a variável resultado recebe o valor 0.375.
+
+```csharp
+var numero = 3;
+var resultado = 0;
+parametro (numero) {
+    caso 1: {
+        resultado = 0.1;
+        parar;
+    }
+    caso 2: {
+        resultado = 0.25;
+        parar;
+    }
+    caso 3: {
+        resultado = 0.375;
+        parar;
+    }
+}
+retorno resultado; // Retorna 0.375
+```
+
 
 ### Instrução Caso
 
@@ -52,28 +84,14 @@ parametro (numero) {
         resultado = 0.05;
     }
 }
-```
-
-### Instrução Enquanto
-
-A instrução `enquanto` executa uma instrução ou um bloco de instruções enquanto a expressão especificada é avaliada como `verdadeiro`. Como essa expressão é avaliada antes de cada execução do laço de repetição, uma instrução `enquanto` é executado zero ou mais vezes.
-
-É possível sair de uma instrução `enquanto`, utilizando a palavra-chave `parar`, ou quando a condição especificada ser avaliada como `falso`.
-
-No exemplo a seguir é exibido o funcionamento de uma instrução `enquanto`.
-
-```csharp
-var contador = 0;
-enquanto (contador < 3) {
-    contador += 1;
-}
+retorno resultado; // Retorna 0.25
 ```
 
 ### Instrução Padrão
 
 A instrução `padrao` é utilizada exclusivamente dentro do bloco de uma instrução `parametro`, para informações sobre [instrução parâmetro](#Instrução-Parâmetro) na seção de Palavras-chave.
 
-Uma instrução `padrao` especifica a seção `parametro` a ser executada se a expressão de correspondência não corresponder a nenhum outro caso especificado. Se um `padrao` não estiver presente e a expressão de correspondência não corresponder a nenhum outro caso, nenhum bloco da expressão `parametro` sera executado. No exemplo a seguir, como não há correspondência entre a expressão de `parametro` e os valores definidos nos casos de comparação, o trecho de código da instrução `padrao` será executado.
+Uma instrução `padrao` especifica a seção `parametro` a ser executada se a expressão de correspondência não corresponder a nenhum outro caso especificado. Se um `padrao` não estiver presente e a expressão de correspondência não corresponder a nenhum outro caso, nenhum bloco da expressão `parametro` será executado. No exemplo a seguir, como não há correspondência entre a expressão de `parametro` e os valores definidos nos casos de comparação, o trecho de código da instrução `padrao` será executado.
 
 ```csharp
 var numero = 0;
@@ -95,30 +113,23 @@ parametro (numero) {
         resultado = 0.05;
     }
 }
+retorno resultado; // Retorna 0.05
 ```
 
-### Instrução Parâmetro
+### Instrução Enquanto
 
-Uma instrução `parametro` inclui um ou mais casos para comparação. Cada seção `parametro` contém uma ou mais instruções `caso`, e uma ou nenhuma instrução `padrao` seguidos por um bloco de uma ou mais instruções.
-Em uma instrução `parametro` pode conter qualquer quantidade de casos, no entanto dois casos não podem conter a mesma expressão. No exemplo abaixo a única correspondência ocorre no terceiro caso, e a variável resultado recebe o valor 0.375.
+A instrução `enquanto` executa uma instrução ou um bloco de instruções enquanto a expressão especificada é avaliada como `verdadeiro`. Como essa expressão é avaliada antes de cada execução do laço de repetição, uma instrução `enquanto` é executado zero ou mais vezes.
+
+É possível sair de uma instrução `enquanto`, utilizando a palavra-chave `parar`, ou quando a condição especificada ser avaliada como `falso`.
+
+No exemplo a seguir é exibido o funcionamento de uma instrução `enquanto`.
 
 ```csharp
-var numero = 3;
-var resultado = 0;
-parametro (numero) {
-    caso 1: {
-        resultado = 0.1;
-        parar;
-    }
-    caso 2: {
-        resultado = 0.25;
-        parar;
-    }
-    caso 3: {
-        resultado = 0.375;
-        parar;
-    }
+var contador = 0;
+enquanto (contador < 3) {
+    contador += 1;
 }
+retorno contador; // Retorna 3
 ```
 
 ### Instrução Parar
@@ -133,6 +144,7 @@ enquanto (i < 4) {
     }
     i += 1;
 }
+retorno i; // Retorna 2
 ```
 
 ### Instrução Retorno
@@ -141,7 +153,7 @@ A instrução `retorno` finaliza a execução de uma fórmula, assim sinalizando
 
 ```csharp
 var numero = 0.75;
-retorno numero * 100;
+retorno numero * 100; // Retorna 75
 ```
 
 ### Instrução Se
@@ -154,49 +166,38 @@ var resultado = 0;
 se (numero >= 0) {
     resultado = 1.5;
 }
+retorno resultado; // Retorna 1.5
 ```
 
 ### Instrução Se-Senão
 
-Uma instrução `senao` deve acompanhar uma instrução `se`, e é executada no caso da condição definida na instrução `se` for avaliada como `falso`, como uma condição não pode ser simultaneamente `verdadeiro` e `falso` somente um dos blocos de código será executado. No exemplo a seguir a comparação da variável `numero` com o valor 1, utilizando a operação de maior que ou igual, resulta em `falso`, então a variável resultado recebe o valor 2, e o bloco de código referente a condição `se` não será executado.
+Uma instrução `senao` deve acompanhar uma instrução `se`, e é executada no caso da condição definida na instrução `se` for avaliada como `falso`, como uma condição não pode ser simultaneamente `verdadeiro` e `falso` somente um dos blocos de código será executado. No exemplo a seguir a comparação da variável `numero` com o valor -2, utilizando a operação de maior que ou igual, resulta em `falso`, então a variável resultado recebe o valor 2, e o bloco de código referente a condição `se` não será executado.
 
 ```csharp
-var numero = 1;
+var numero = -2;
 var resultado = 0;
 se (numero >= 0) {
     resultado = 1.5;
 } senao {
     resultado = 2;
 }
+retorno resultado; // Retorna 2
 ```
 
-### Instrução Var
+### Instrução Senão-Se
 
-A instrução `var` permite a declaração de variáveis, que são representações de valores, que possuem dois elementos básicos, um identificador e um valor.
-
-Variáveis não possuem um tipo definido, portanto é possível declarar uma variável com um número decimal, e posteriormente atribuir uma data a variável. No exemplo a seguir ilustra a declaração de uma variável, e então a atribuição de outro valor a mesma.
+Uma instrução `se` pode ocorrer após uma instrução `senao`, e é executada no caso da condição definida na primeira instrução `se` for avaliada como `falso`, e a condição definida na segunda instrução `se` for avaliada como `verdadeiro` somente o segundo do bloco de código será executado. No exemplo a seguir a comparação da variável `numero` com o valor 2, utilizando a operação de maior que ou igual, resulta em `falso`, então a segunda condição é avalida e produz `verdadeiro`, então a variável resultado recebe o valor 2, e somente o bloco de código referente a segunda condição `se` será executado.
 
 ```csharp
-var i = 0;
-i = 90.6;
+var numero = 2;
+var resultado = 0;
+se (numero < 2) {
+    resultado = 1.5;
+} senao se (numero == 2) {
+    resultado = 2;
+}
+retorno resultado; // Retorna 2
 ```
-
-### Instrução Lista
-
-A instrução `lista` permite a declaração de listas, que são representações coleções de valores, que é inicializada vazia reconhecida pelo identificador informado.
-
-```csharp
-lista listaTeste = [];
-```
-
-Listas possuem uma coleção de objetos, portanto para cada elemento da lista, é possível atribuir um identificador e a ele um valor, conforme posição na lista.
-
-```csharp
-lista listaTeste = [];
-listaTeste[0].Teste = 10;
-```
-
-No exemplo anterior foi declarada uma lista nomeada de `listaTeste`, e então na posição `0` de `listaTeste` foi criada a variável `Teste` contendo o valor `10`.
 
 ### Instrução Nulo
 
@@ -208,12 +209,89 @@ var valor = 0;
 se (teste == nulo) {
     valor = 1;
 }
-retorno valor;
+retorno valor; // Retorna 1
+```
+
+### Instrução Var
+
+A instrução `var` permite a declaração de variáveis, que são representações de valores mutáveis, necessariamente inicializados com um valor.
+
+#### Exemplo de variável
+
+Exemplos da utilização do palavra chave `var` em diferentes cenários.
+
+##### Declaração de variável
+
+O exemplo a seguir demonstra a declaração de variáveis 
+
+```csharp
+var numero = 10; // Numérico inteiro                 
+var valorDecimal = 10.5; // Numérico decimal                 
+var texto = "texto"; // Texto                            
+var fisicoId = @Fisico.IdFisico; // Dado do registro sendo executado
+var taxa = @Variavel.Taxa; // Valor externo                    
+var booleano = verdadeiro; // Booleano                         
+var soma = 10 + 10; // Resultado de operação aritmética 
+var comparacao = 10 == 10; // Resultado de operação condicional
+var valor = nulo; // Sem valor                        
+var tamanho = _CONT(@FisicoOutros); // Resultado de função              
+var objeto = {}; // Declaração de objeto             
+var lista = []; // Declaração de lista         
+var var1 = numero; // Valor de outra variável
+retorno;
+```
+
+##### Escopo
+
+As variáveis não possuem um tipo definido, portanto é possível declarar uma variável como um número decimal, e posteriormente atribuir a ela um texto, conforme demonstra exemplo abaixo.
+
+```csharp
+var teste = 10.5;
+teste = "tst";
+retorno teste; // Retorna "tst"
+```
+
+Mesmo usada dentro de um bloco, a instrução `var` não limita o escopo das variáveis para aquele bloco, portanto seu valor irá persistir na memória de execução até o final da fórmula.
+
+```csharp
+var a = 10;
+se (a == 10) {
+    var b = 20;
+}
+retorno b; // Retorna 20;
+```
+
+##### Precedência de uso
+
+A utilização de variáveis não pode ocorrer antes de sua declaração, por exemplo o código abaixo apresenta erro de variável não declarada.
+
+```csharp
+a = 2; // Gera erro "Variável 'a' não foi declarada"
+var a = 10;
+retorno a;
+```
+
+Assim, a declaração utilizando a palavra chave `var` deve sempre preceder seus demais usos.
+
+```csharp
+var a = 10;
+a = 2;
+retorno a; // Retorna 2;
+```
+
+##### Redeclaração
+
+Também não é permitida a redeclaração de variáveis dentro de uma mesma fórmula, onde é apresentado o erro de variável já declarada.
+
+```csharp
+var a = 10;
+var a = 2; // Gera erro Variável 'a' já foi declarada
+retorno a;
 ```
 
 ___
 
-## Operadores
+## ➗ Operadores
 
 ### Operadores Aritméticos
 
@@ -235,7 +313,7 @@ O operador de multiplicação `*` calcula o produto dos operandos.
 
 O operador de divisão `/` divide o operando à esquerda pelo operando à direita.
 
-### Operadores Boleanos
+### Operadores Booleanos
 
 #### Operador de negação `!`
 
@@ -303,305 +381,13 @@ Devido às limitações gerais da representação de pontos flutuantes de númer
 
 ___
 
-## Funções de Suporte
+## 🟪 Funções de Suporte
 
 As funções de suporte fornecem recursos previamente definidos para auxiliar na utilização da linguagem.
 
-### _DATA
+### Funções aritméticas
 
-A função `_DATA`, recebe os parâmetro dia, mês e ano, e possivelmente hora e minuto, para formar uma data.
-
-```csharp
-_DATA(dia, mes, ano, hora, minuto);
-```
-
-Parâmetros:
-
-`dia` Dia, referente ao dia do mês.
-
-`mes` Mês, referente ao mês do ano (entre 1 e 12).
-
-`ano` Ano (entre 1 e 9999).
-
-`hora` (Opcional) Hora (entre 0 e 23).
-
-`minuto` (Opcional) Minuto (entre 0 e 59).
-
-Exemplo:
-
-```csharp
-var data = _DATA(30, 03, 2020);
-```
-
-### _HOJE
-
-A função `_HOJE`, não recebe parâmetros, e retorna a data atual do sistema sem especificar a hora, minuto ou segundo.
-
-```csharp
-_HOJE();
-```
-
-Exemplo:
-
-```csharp
-var data = _HOJE();
-```
-
-### _AGORA
-
-A função `_AGORA`, não recebe parâmetros, e retorna a data e hora atual do sistema.
-
-```csharp
-_AGORA();
-```
-
-Exemplo:
-
-```csharp
-var dataHora = _AGORA();
-```
-
-### _DATADIF
-
-A função `_DATADIF`, recebe os parâmetros data inicial, data final e unidade, para calcular a diferença entre as duas datas informadas, e utiliza a unidade para determinar como será devolvido o resultado, são aceitas as opções `DIA`, `MES` ou `ANO`.
-
-```csharp
-_DATADIF(dataInicial, dataFinal, unidade)
-```
-
-Parâmetros:
-
-`dataInicial` Data inicial para comparação.
-
-`dataFinal` Data final para comparação.
-
-`unidade` Unidade de retorno. (DIA, MES ou ANO)
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var dif = _DATADIF(data, _HOJE(), DIA);
-```
-
-### _ANO
-
-A função `_ANO`, recebe como parâmetro a data da qual se deseja extrair o ano.
-
-```csharp
-_ANO(data)
-```
-
-Parâmetros:
-
-`data` Data para se realizar a operação.
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var ano = _ANO(data);
-```
-
-### _MES
-
-A função `_MES`, recebe como parâmetro a data da qual se deseja extrair o mês.
-
-```csharp
-_ANO(data)
-```
-
-Parâmetros:
-
-`data` Data para se realizar a operação.
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var mes = _MES(data);
-```
-
-### _DIA
-
-A função `_DIA`, recebe como parâmetro a data da qual se deseja extrair o dia.
-
-```csharp
-_DIA(data)
-```
-
-Parâmetros:
-
-`data` Data para se realizar a operação.
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var dia = _DIA(data);
-```
-
-### _HORA
-
-A função `_HORA`, recebe como parâmetro a data da qual se deseja extrair a hora.
-
-```csharp
-_HORA(dataHora)
-```
-
-Parâmetros:
-
-`dataHora` Data para se realizar a operação.
-
-Exemplo:
-
-```csharp
-var dataHora = _AGORA();
-var hora = _HORA(dataHora);
-```
-
-### _MINUTO
-
-A função `_MINUTO`, recebe como parâmetro a data da qual se deseja extrair o minuto.
-
-```csharp
-_MINUTO(dataHora)
-```
-
-Parâmetros:
-
-`dataHora` Data para se realizar a operação.
-
-Exemplo:
-
-```csharp
-var dataHora = _AGORA();
-var minuto = _MINUTO(dataHora);
-```
-
-### _ANO_ADICIONAR
-
-A função `_ANO_ADICIONAR`, recebe como parâmetro a data a se realizar a operação, e a quantidade de anos a se adicionar.
-
-```csharp
-_ANO_ADICIONAR(data, anos)
-```
-
-Parâmetros:
-
-`data` Data para se realizar a operação.
-
-`anos` Quantidade de anos a se adicionar.
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var novaData = _ANO_ADICIONAR(data, 2);
-```
-
-### _MES_ADICIONAR
-
-A função `_MES_ADICIONAR`, recebe como parâmetro a data a se realizar a operação, e a quantidade de meses a se adicionar.
-
-```csharp
-_MES_ADICIONAR(data, meses)
-```
-
-Parâmetros:
-
-`data` Data para se realizar a operação.
-
-`meses` Quantidade de meses a se adicionar.
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var novaData = _MES_ADICIONAR(meses, 8);
-```
-
-### _DIA_ADICIONAR
-
-A função `_DIA_ADICIONAR`, recebe como parâmetro a data a se realizar a operação, e a quantidade de dias a se adicionar.
-
-```csharp
-_DIA_ADICIONAR(data, dias)
-```
-
-Parâmetros:
-
-`data` Data para se realizar a operação.
-
-`dias` Quantidade de dias a se adicionar.
-
-Exemplo:
-
-```csharp
-var data = _DATA(01, 04, 2020);
-var novaData = _DIA_ADICIONAR(data, 8);
-```
-
-### _ARRUMAR
-
-A função `_ARRUMAR`, recebe como parâmetro um texto e remove espaços em branco do começo, final e espaços seguidos entre as palavras.
-
-```csharp
-_ARRUMAR(texto)
-```
-
-Parâmetros:
-
-`texto` Texto a ser arrumado.
-
-Exemplo:
-
-```csharp
-var texto = "Um   texto  ";
-var novoTexto = _ARRUMAR(texto);
-```
-
-### _ARREDONDAR
-
-A função `_ARREDONDAR`, recebe como parâmetro um número decimal e o arredonda para a quantidade de casas decimais informada, ou sem casas decimais caso não seja fornecida.
-
-```csharp
-_ARREDONDAR(entidade, casasDecimais)
-```
-
-Parâmetros:
-
-`entidade` Número a ser arredondado.
-
-`casasDecimais` Número de casas decimais no valor retornado.
-
-Exemplo:
-
-```csharp
-var numero = 10.9410;
-var numeroArredondado = _ARREDONDAR(numero, 3);
-```
-
-### _RAIZ
-
-A função `_RAIZ`, recebe como parâmetro um número decimal e cálcula a sua raiz quadrada.
-
-```csharp
-_RAIZ(numero)
-```
-
-Parâmetros:
-
-`numero` O número a ser achar a raiz quadrada.
-
-Exemplo:
-
-```csharp
-var numero = 9;
-var numeroRaiz = _RAIZ(numero);
-```
-
-### _ABS
+#### _ABS
 
 A função `_ABS`, recebe como parâmetro um número decimal e retorna o valor absoluto de um número.
 
@@ -609,56 +395,302 @@ A função `_ABS`, recebe como parâmetro um número decimal e retorna o valor a
 _ABS(numero)
 ```
 
-Parâmetros:
+**Parâmetros**
 
 `numero` O número a ser achar a valor absoluto.
 
-Exemplo:
+**Retornos**
+
+Número, cujo valor é equivalente ao valor absoluto do número fornecido.
+
+**Exemplos**
 
 ```csharp
-var numero = 9.97;
+var numero = -9.97;
 var numeroAbsoluto = _ABS(numero);
+retorno numeroAbsoluto; // Retorna 9.97
 ```
 
-### _COALESCE
+#### _ARREDONDAR
 
-A função `_COALESCE`, recebe como parâmetro um número decimal e retorna o valor absoluto de um número.
+A função `_ARREDONDAR`, recebe como parâmetro um número decimal e o arredonda para a quantidade de casas decimais informada, ou sem casas decimais caso não seja fornecida.
+
+```csharp
+_ARREDONDAR(entidade, casasDecimais)
+```
+
+**Parâmetros**
+
+`entidade` Número a ser arredondado.  
+`casasDecimais` Número de casas decimais.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao número fornecido, arredondado para a quantidade de casas decimais fornecidas.
+
+**Exemplos**
+
+Arredondamento para cima
+
+```csharp
+var numero = 10.9415;
+var numeroArredondado = _ARREDONDAR(numero, 3);
+retorno numeroArredondado; // Retorna 10.942
+```
+
+Arredondamento para baixo
+
+```csharp
+var numero = 10.9414;
+var numeroArredondado = _ARREDONDAR(numero, 3);
+retorno numeroArredondado; // Retorna 10.941
+```
+
+#### _FATORIAL
+
+A função `_FATORIAL`, recebe como parâmetro um número e calcula a sua fatorial.
+
+```csharp
+_FATORIAL(numero)
+```
+
+**Parâmetros**
+
+`numero` Número a se calcular a fatorial.
+
+**Retornos**
+
+Número, cujo valor é equivalente a fatorial do número fornecido.
+
+**Exemplos**
+
+```csharp
+var numero = 5;
+var numeroFatorial = _FATORIAL(numero);
+retorno numeroFatorial; // Retorna 120
+```
+
+#### _MOD
+
+A função `_MOD`, recebe como parâmetro um número e um divisor e calcula o resto da divisão.
+
+```csharp
+_MOD(numero, divisor)
+```
+
+**Parâmetros**
+
+`numero` Número a ser dividido.  
+`divisor` Divisor do número.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao resto da divisão do número fornecido com o divisor especificado.
+
+**Exemplos**
+
+```csharp
+var numero = 3;
+var numeroMod = _MOD(numero, 2);
+retorno numeroMod; // Retorna 1
+```
+
+#### _POTENCIA
+
+A função `_POTENCIA`, recebe como parâmetro um número e a potência a qual este deve ser elevado.
+
+```csharp
+_POTENCIA(numero, potencia)
+```
+
+**Parâmetros**
+
+`numero` Número a ser elevado.  
+`potencia` Potência a se elevar o número.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao número fornecido elevado a potência especificada.
+
+**Exemplos**
+
+```csharp
+var numero = 3;
+var numeroPotencia = _POTENCIA(numero, 3);
+retorno numeroPotencia; // Retorna 27
+```
+
+#### _RAIZ
+
+A função `_RAIZ`, recebe como parâmetro um número decimal e calcula a sua raiz quadrada.
+
+```csharp
+_RAIZ(numero)
+```
+
+**Parâmetros**
+
+`numero` Número a se encontrar a raiz quadrada.
+
+**Retornos**
+
+Número, cujo valor é equivalente a raiz quadrada do número fornecido.
+
+**Exemplos**
+
+```csharp
+var numero = 9;
+var numeroRaiz = _RAIZ(numero);
+retorno numeroRaiz; // Retorna 3
+```
+
+#### _TRUNCAR
+
+A função `_TRUNCAR`, recebe como parâmetro um número decimal e calcula a sua raiz quadrada.
+
+```csharp
+_TRUNCAR(numero)
+```
+
+**Parâmetros**
+
+`entidade` Número a ser truncado.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao número fornecido, sem suas casas decimais.
+
+**Exemplos**
+
+```csharp
+var numero = 5.9;
+var numeroTruncado = _TRUNCAR(numero);
+retorno numeroTruncado; // Retorna 5
+```
+
+### Funções auxiliares
+
+#### _ARRUMAR
+
+A função `_ARRUMAR`, recebe como parâmetro um texto e remove espaços em branco do começo, final e espaços seguidos entre as palavras.
+
+```csharp
+_ARRUMAR(texto)
+```
+
+**Parâmetros**
+
+`texto` Texto a ser arrumado.
+
+**Retornos**
+
+Texto, cujo valor é equivalente ao texto fornecido, sem espaços no início, final e espaços seguidos entre as palavras.
+
+**Exemplos**
+
+```csharp
+var texto = "  Um   texto    ";
+var novoTexto = _ARRUMAR(texto);
+retorno novoTexto; // Retorna "Um texto"
+```
+
+#### _COALESCE
+
+A função `_COALESCE`, recebe como parâmetro valores, e retorna o primeiro que não seja nulo.
 
 ```csharp
 _COALESCE(entidade [, entidade])
 ```
 
-Parâmetros:
+**Parâmetros**
 
 `entidade` Valor a ser verificado.
 
-Exemplo:
+**Retornos**
+
+Valor, equivalente ao primeiro que não seja nulo.
+
+**Exemplos**
 
 ```csharp
 var numero = nulo;
 var valorNaoNulo = _COALESCE(numero, 9);
+retorno valorNaoNulo; // Retorna 9
 ```
 
-### _NULO
+#### _LISTA
 
-A função `_NULO`, recebe como parâmetro uma entidade, e indica se é nula.
+A função `_LISTA`, recebe como parâmetro uma entidade, e identifica se é uma lista.
+
+```csharp
+_LISTA(entidade)
+```
+
+**Parâmetros**
+
+`entidade` Valor a ser verificado.
+
+**Retornos**
+
+Booleano, equivalente ao valor se tratar de uma lista.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+var valorEhLista = _LISTA(lista);
+retorno valorEhLista; // Retorna verdadeiro
+```
+
+#### _NULO
+
+A função `_NULO`, recebe como parâmetro uma entidade, e identifica se é nula.
 
 ```csharp
 _NULO(entidade)
 ```
 
-Parâmetros:
+**Parâmetros**
 
 `entidade` Valor a ser verificado.
 
-Exemplo:
+**Retornos**
+
+Booleano, equivalente a comparação do valor com nulo.
+
+**Exemplos**
 
 ```csharp
 var numero = nulo;
-var valorNaoNulo = _NULO(numero);
+var valorEhNulo = _NULO(numero);
+retorno valorEhNulo; // Retorna verdadeiro
 ```
 
-### _TERNARIO
+#### _NUMERO
+
+A função `_NUMERO`, recebe como parâmetro uma entidade, e identifica se é numérica.
+
+```csharp
+_NUMERO(entidade)
+```
+
+**Parâmetros**
+
+`entidade` Valor a ser verificado.
+
+**Retornos**
+
+Booleano, equivalente a verificação numérica do valor.
+
+**Exemplos**
+
+```csharp
+var numero = 10.6;
+var valorEhNumero = _NUMERO(numero);
+retorno valorEhNumero; // Retorna verdadeiro
+```
+
+#### _TERNARIO
 
 A função `_TERNARIO`, avalia a condição do primeiro parâmetro e em caso positivo retorna o segundo parâmetro, caso contrário retorna o terceiro
 
@@ -666,128 +698,316 @@ A função `_TERNARIO`, avalia a condição do primeiro parâmetro e em caso pos
 _TERNARIO(condicao, casoPositivo, casoNegativo)
 ```
 
-Parâmetros:
+**Parâmetros**
 
-`condicao` Condição a ser avaliada.
-`casoPositivo` Valor caso a comparação seja verdadeira.
+`condicao` Condição a ser avaliada.  
+`casoPositivo` Valor caso a comparação seja verdadeira.  
 `casoNegativo` Valor caso a comparação seja falsa.
 
-Exemplo:
+**Retornos**
+
+Valor, retorna o parâmetro `casoPositivo` caso a condição for avaliada como verdadeira, ou `casoNegativo`, caso seja avaliada como falsa.
+
+**Exemplos**
 
 ```csharp
 var numero = 10;
-var valorMinimo = _NULO(numero >= 10, numero, 10);
+var valorMinimo = _TERNARIO(numero >= 10, numero, 9);
+retorno valorMinimo; // Retorna 10
 ```
 
-### _SOMA
+### Funções de data
 
-A função `_SOMA`, recebe como parâmetro uma lista, e soma todos os valores da propriedade especificada da lista informada.
+#### _AGORA
+
+A função `_AGORA`, não recebe parâmetros, e retorna a data e hora atual do sistema.
 
 ```csharp
-_SOMA(lista)
+_AGORA();
 ```
 
-Parâmetros:
+**Retornos**
 
-`lista` Lista de valores a serem verificado.
+Data, cujo valor é equivalente ao momento da sua execução.
 
-Exemplo:
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-var soma = _SOMA(ls.Valor);
+var dataHora = _AGORA();
+retorno dataHora; // Retorna "2021-06-04T11:52:38.5523565-03:00" quando executado em 04/06/2021 ás 11:52
 ```
 
-### _SOMASE
+#### _ANO
 
-A função `_SOMASE`, recebe como parâmetro uma lista, e soma todos os valores da propriedade especificada da lista que satisfazem a condição.
+A função `_ANO`, recebe como parâmetro a data da qual se deseja extrair o ano.
 
 ```csharp
-_SOMASE(lista, condicao)
+_ANO(data)
 ```
 
-Parâmetros:
+**Parâmetros**
 
-`lista` Lista de valores a serem verificado.
+`data` Data para se realizar a operação.
 
-`condicao` Condição para se realizar a operação.
+**Retornos**
 
-Exemplo:
+Número, cujo valor é equivalente ao ano da data fornecida.
+
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-ls[2].Valor = 14;
-var soma = _SOMASE(ls.Valor, x => x.Valor > 10);
+var data = _DATA(01, 04, 2020);
+var ano = _ANO(data);
+retorno ano; // Retorna 2020
 ```
 
-### _MEDIA
+#### _ANO_ADICIONAR
 
-A função `_MEDIA`, recebe como parâmetro uma lista, e cálcula a média entre os valores da propriedade especificada da lista.
+A função `_ANO_ADICIONAR`, recebe como parâmetro a data a se realizar a operação, e a quantidade de anos a se adicionar.
 
 ```csharp
-_MEDIA(lista)
+_ANO_ADICIONAR(data, anos)
 ```
 
-Parâmetros:
+**Parâmetros**
 
-`lista` Lista de valores a serem verificados.
+`data` Data para se realizar a operação.  
+`anos` Quantidade de anos a se adicionar.
 
-Exemplo:
+**Retornos**
+
+Data, cujo valor é equivalente a data fornecida, acrescida do número de anos fornecido.
+
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-var media = _MEDIA(ls.Valor);
+var data = _DATA(01, 04, 2020);
+var novaData = _ANO_ADICIONAR(data, 2);
+retorno novaData; // Retorna "2022-04-01T00:00:00"
 ```
 
-### _MAXIMO
+#### _DATA
 
-A função `_MAXIMO`, recebe como parâmetro uma lista, e extrai o máximo entre os valores da propriedade especificada da lista.
+A função `_DATA`, recebe os parâmetro dia, mês e ano, e opcionalmente hora e minuto, para formar uma data.
 
 ```csharp
-_MAXIMO(lista)
+_DATA(dia, mes, ano, hora, minuto);
 ```
 
-Parâmetros:
+**Parâmetros**
 
-`lista` Lista de valores a serem verificados.
+`dia` Dia, referente ao dia do mês (entre 1 e 31).  
+`mes` Mês, referente ao mês do ano (entre 1 e 12).  
+`ano` Ano (entre 1 e 9999).  
+`hora` (Opcional) Hora (entre 0 e 23).  
+`minuto` (Opcional) Minuto (entre 0 e 59).
 
-Exemplo:
+**Retornos**
+
+Data, cujo valor é equivalente ao dia, mês, ano e opcionalmente hora e minuto, especificados.
+
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-var max = _MAXIMO(ls.Valor);
+var data = _DATA(30, 03, 2020);
+retorno data; // Retorna "2020-03-30T00:00:00"
 ```
 
-### _MINIMO
+#### _DATADIF
 
-A função `_MINIMO`, recebe como parâmetro uma lista, e extrai o mínimo entre os valores da propriedade especificada da lista.
+A função `_DATADIF`, recebe os parâmetros data inicial, data final e unidade, para calcular a diferença entre as duas datas informadas, e utiliza a unidade para determinar como será devolvido o resultado, são aceitas as opções `DIA`, `MES` ou `ANO`.
 
 ```csharp
-_MINIMO(lista)
+_DATADIF(dataInicial, dataFinal, unidade)
 ```
 
-Parâmetros:
+**Parâmetros**
 
-`lista` Lista de valores a serem verificados.
+`dataInicial` Data inicial para comparação.  
+`dataFinal` Data final para comparação.  
+`unidade` Unidade de retorno. (DIA, MES ou ANO)
 
-Exemplo:
+**Retornos**
+
+Número, cujo valor é equivalente a diferença entre as duas datas fornecidas, na unidade escolhida.
+
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-var min = _MINIMO(ls.Valor);
+var data1 = _DATA(01, 04, 2020);
+var data2 = _DATA(21, 04, 2020);
+var dif = _DATADIF(data1, data2, DIA);
+retorno dif; // Retorna 20
 ```
 
-### _CONT
+#### _DIA
+
+A função `_DIA`, recebe como parâmetro a data da qual se deseja extrair o dia.
+
+```csharp
+_DIA(data)
+```
+
+**Parâmetros**
+
+`data` Data para se realizar a operação.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao dia da data fornecida.
+
+**Exemplos**
+
+```csharp
+var data = _DATA(01, 04, 2020);
+var dia = _DIA(data);
+retorno dia; // Retorna 1
+```
+
+#### _DIA_ADICIONAR
+
+A função `_DIA_ADICIONAR`, recebe como parâmetro a data a se realizar a operação, e a quantidade de dias a se adicionar.
+
+```csharp
+_DIA_ADICIONAR(data, dias)
+```
+
+**Parâmetros**
+
+`data` Data para se realizar a operação.  
+`dias` Quantidade de dias a se adicionar.
+
+**Retornos**
+
+Data, cujo valor é equivalente a data fornecida, acrescida do número de dias fornecido.
+
+**Exemplos**
+
+```csharp
+var data = _DATA(01, 04, 2020);
+var novaData = _DIA_ADICIONAR(data, 8);
+retorno novaData; // Retorna "2020-04-09T00:00:00"
+```
+
+#### _HOJE
+
+A função `_HOJE`, adquire a data atual do sistema sem especificar a hora, minuto ou segundo.
+
+```csharp
+_HOJE();
+```
+
+**Retornos**
+
+Data, cujo valor é equivalente ao momento da sua execução, sem hora, minuto e segundo.
+
+**Exemplos**
+
+```csharp
+var data = _HOJE();
+retorno data; // Retorna "2021-06-04T00:00:00-03:00" quando executado em 04/06/2021
+```
+
+#### _HORA
+
+A função `_HORA`, recebe como parâmetro a data da qual se deseja extrair a hora.
+
+```csharp
+_HORA(dataHora)
+```
+
+**Parâmetros**
+
+`data` Data para se realizar a operação.
+
+**Retornos**
+
+Número, cujo valor é equivalente a hora da data fornecida.
+
+**Exemplos**
+
+```csharp
+var dataHora = _DATA(01, 04, 2020, 10, 50);
+var hora = _HORA(dataHora);
+retorno hora; // Retorna 10
+```
+
+#### _MES
+
+A função `_MES`, recebe como parâmetro a data da qual se deseja extrair o mês.
+
+```csharp
+_MES(data)
+```
+
+**Parâmetros**
+
+`data` Data para se realizar a operação.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao mês da data fornecida.
+
+**Exemplos**
+
+```csharp
+var data = _DATA(01, 04, 2020);
+var mes = _MES(data);
+retorno mes; // Retorna 4
+```
+
+#### _MES_ADICIONAR
+
+A função `_MES_ADICIONAR`, recebe como parâmetro a data a se realizar a operação, e a quantidade de meses a se adicionar.
+
+```csharp
+_MES_ADICIONAR(data, meses)
+```
+
+**Parâmetros**
+
+`data` Data para se realizar a operação.  
+`meses` Quantidade de meses a se adicionar.
+
+**Retornos**
+
+Data, cujo valor é equivalente a data fornecida, acrescida do número de meses fornecido.
+
+**Exemplos**
+
+```csharp
+var data = _DATA(01, 04, 2020);
+var novaData = _MES_ADICIONAR(data, 8);
+retorno novaData; // Retorna "2020-12-01T00:00:00"
+```
+
+#### _MINUTO
+
+A função `_MINUTO`, recebe como parâmetro a data da qual se deseja extrair o minuto.
+
+```csharp
+_MINUTO(dataHora)
+```
+
+**Parâmetros**
+
+`data` Data para se realizar a operação.
+
+**Retornos**
+
+Número, cujo valor é equivalente ao minuto da data fornecida.
+
+**Exemplos**
+
+```csharp
+var dataHora = _DATA(01, 04, 2020, 10, 50);
+var minuto = _MINUTO(dataHora);
+retorno minuto; // Retorna 50
+```
+
+### Funções de lista
+
+#### _CONT
 
 A função `_CONT`, recebe como parâmetro uma lista, e conta a quantidade de itens da lista.
 
@@ -795,20 +1015,25 @@ A função `_CONT`, recebe como parâmetro uma lista, e conta a quantidade de it
 _CONT(lista)
 ```
 
-Parâmetros:
+**Parâmetros**
 
 `lista` Lista de valores a serem verificados.
 
-Exemplo:
+**Retornos**
+
+Número, equivalente a quantidade de itens na lista.
+
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-var total = _CONT(ls);
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+var total = _CONT(lista);
+retorno total; // Retorna 2
 ```
 
-### _CONTSE
+#### _CONTSE
 
 A função `_CONTSE`, recebe como parâmetro uma lista, e conta a quantidade de itens da lista que satisfazem a condição.
 
@@ -816,23 +1041,439 @@ A função `_CONTSE`, recebe como parâmetro uma lista, e conta a quantidade de 
 _CONTSE(lista, condicao)
 ```
 
-Parâmetros:
+**Parâmetros**
+
+`lista` Lista de valores a serem verificados.  
+`condicao` Condição para se realizar a operação.
+
+**Retornos**
+
+Número, equivalente a quantidade de itens na lista que satisfazem a condição.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+lista[2].Valor = 14;
+var total = _CONTSE(lista, x => x.Valor > 10);
+retorno total; // Retorna 2
+```
+
+#### _FILTRAR
+
+A função `_FILTRAR`, recebe como parâmetro uma lista, e retorna somente os itens que satisfazem a condição informada.
+
+```csharp
+_FILTRAR(lista, condicao)
+```
+
+**Parâmetros**
+
+`lista` Lista de valores a serem verificados.  
+`condicao` Condição para se realizar a operação.
+
+**Retornos**
+
+Lista, equivalente aos itens que satisfazem a condição.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+lista[2].Valor = 14;
+var total = _FILTRAR(lista, x => x.Valor > 10);
+retorno total; // Retorna 0: { Valor: 12 }, 1: { Valor: 14 }
+```
+
+#### _MAXIMO
+
+A função `_MAXIMO`, recebe como parâmetro uma lista, e extrai o máximo entre os valores da propriedade especificada da lista.
+
+```csharp
+_MAXIMO(lista)
+```
+
+**Parâmetros**
 
 `lista` Lista de valores a serem verificados.
 
-`condicao` Condição para se realizar a operação.
+**Retornos**
 
-Exemplo:
+Número, equivalente ao valor máximo dos itens da propriedade especificada da lista.
+
+**Exemplos**
 
 ```csharp
-lista ls = [];
-ls[0].Valor = 10;
-ls[1].Valor = 12;
-ls[2].Valor = 14;
-var total = _CONTSE(ls, x => x.Valor > 10);
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+var max = _MAXIMO(lista.Valor);
+retorno max; // Retorna 12
 ```
 
-### _RETORNOVALOR
+#### _MEDIA
+
+A função `_MEDIA`, recebe como parâmetro uma lista, e calcula a média entre os valores da propriedade especificada da lista.
+
+```csharp
+_MEDIA(lista)
+```
+
+**Parâmetros**
+
+`lista` Lista de valores a serem verificados.
+
+**Retornos**
+
+Número, equivalente a média dos itens da propriedade especificada da lista.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+var media = _MEDIA(lista.Valor);
+retorno media; // Retorna 11
+```
+
+#### _MINIMO
+
+A função `_MINIMO`, recebe como parâmetro uma lista, e extrai o mínimo entre os valores da propriedade especificada da lista.
+
+```csharp
+_MINIMO(lista)
+```
+
+**Parâmetros**
+
+`lista` Lista de valores a serem verificados.
+
+**Retornos**
+
+Número, equivalente ao valor mínimo dos itens da propriedade especificada da lista.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+var min = _MINIMO(lista.Valor);
+retorno min; // Retorna 10
+```
+
+#### _PRIMEIRO
+
+A função `_PRIMEIRO`, recebe como parâmetro uma lista, e retorna somente o primeiro item que satisfaz a condição informada.
+
+```csharp
+_PRIMEIRO(lista, condicao)
+```
+
+**Parâmetros**
+
+`lista` Lista de valores a serem verificados.  
+`condicao` Condição para se realizar a operação.
+
+**Retornos**
+
+Objeto, equivalente ao item que satisfaz a condição.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+lista[2].Valor = 14;
+var total = _PRIMEIRO(lista, x => x.Valor > 10);
+retorno total; // Retorna { Valor: 12 }
+```
+
+#### _SOMA
+
+A função `_SOMA`, recebe como parâmetro uma lista, e soma todos os valores da propriedade especificada da lista informada.
+
+```csharp
+_SOMA(lista)
+```
+
+**Parâmetros**
+
+`lista` Lista de valores a serem verificado.
+
+**Retornos**
+
+Número, equivalente a soma dos itens da propriedade especificada da lista.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+var soma = _SOMA(lista.Valor);
+retorno soma; // Retorna 22
+```
+
+#### _SOMASE
+
+A função `_SOMASE`, recebe como parâmetro uma lista, e soma todos os valores da propriedade especificada da lista que satisfazem a condição.
+
+```csharp
+_SOMASE(lista, condicao)
+```
+
+**Parâmetros**
+
+`lista` Lista de valores a serem verificado.  
+`condicao` Condição para se realizar a operação.
+
+**Retornos**
+
+Número, equivalente a soma dos itens da propriedade especificada da lista que condizem com a condição informada.
+
+**Exemplos**
+
+```csharp
+var lista = [];
+lista[0].Valor = 10;
+lista[1].Valor = 12;
+lista[2].Valor = 14;
+var soma = _SOMASE(lista.Valor, x => x.Valor > 10);
+retorno soma; // Retorna 10
+```
+
+### Funções específicas Tributário
+
+#### _ATIVIDADETABELA
+
+A função `_ATIVIDADETABELA`, busca os dados de valor da atividade conforme tabela, tipo, e exercício informados, ou caso o exercício não seja informado retorna os dados da tabela informada.
+
+```csharp
+_ATIVIDADETABELA(tabela, tipo [, exercicio])
+```
+
+**Parâmetros**
+
+`tabela` Tabela a consultar a atividade.  
+`tipo` Tipo da atividade.  
+`exercicio` (Opcional) Exercício da atividade, caso não informado retorna os dados da tabela informada.
+
+**Retornos**
+
+Lista de objetos, contendo IdAtividade, TpAtividade, Exercicio, VlrAtividade, Aliquota, Valor e DtInicio, ou caso o exercício seja informado, retorna um objeto contendo as colunas personalizadas da tabela consultada.
+
+**Exemplos**
+
+Consulta sem informar exercício.
+
+```csharp
+var atividades = _ATIVIDADETABELA("CcmAtividades", "ALVARA");
+retorno atividades; // Retorna 0: { CcmAtividades.IdOrigem: 1, CcmAtividades.IdAtividade: 4, CcmAtividades.Vlr: 38.5, CcmAtividades.TpCalculo: Não Tributavel, CcmAtividades.EhPrincipal: N, CcmAtividades.Quantidade: 1, CcmAtividades.DtInicio: 2020-01-01T00:00:00, CcmAtividades.DtFim: undefined, CcmAtividades.AliquotaEspecial: undefined, Atividades.Situacao: A, Atividades.TpAtividade: ALVARA, Atividades.TpVlr: undefined, Atividades.VlrAtividade: 0, Atividades.Aliquota: 0, Atividades.Limite: undefined, Atividades.VlrExcesso: undefined }
+```
+
+Consulta sem informar exercício, extraindo propriedade.
+
+```csharp
+var atividades = _ATIVIDADETABELA("CcmAtividades", "ALVARA");
+retorno atividades[0]["CcmAtividades.Vlr"]; // Retorna 38.5
+```
+
+Consulta informando exercício.
+
+```csharp
+var atividades = _ATIVIDADETABELA("CcmAtividades", "ALVARA", 2020);
+retorno atividades; // Retorna 0: { IdAtividade: 4, TpAtividade: ALVARA, Exercicio: 2020, VlrAtividade: 0, Aliquota: 0, Valor: 35.0462, DtInicio: undefined },  1: { IdAtividade: 14, TpAtividade: ALVARA, Exercicio: 2020, VlrAtividade: 0, Aliquota: 0, Valor: 56.9427, DtInicio: undefined }
+```
+
+Consulta informando exercício, extraindo propriedade.
+
+```csharp
+var atividades = _ATIVIDADETABELA("CcmAtividades", "ALVARA", 2020);
+retorno atividades[0].Valor; // Retorna 35.0462
+```
+
+#### _CARACTERISTICA
+
+A função `_CARACTERISTICA`, busca os dados de valor da característica conforme descrição, módulo, e opcionalmente exercício, informados.
+
+```csharp
+_CARACTERISTICA(descricao, modulo [, exercicio])
+```
+
+**Parâmetros**
+
+`descricao` Descrição da característica.  
+`modulo` Módulo da característica.  
+`exercicio` (Opcional) Exercício do valor da característica, caso não informado utiliza o exercício atual.
+
+**Retornos**
+
+Lista de objetos, contendo IdCaracteristica, DescrCaracteristica, Modulo, CodItem, DescrItem, Exercicio, Valor e Fator.
+
+**Exemplos**
+
+```csharp
+var descricao = "ESCOLA";
+var modulo = "Terreno";
+var caracteristicas = _CARACTERISTICA(descricao, modulo, 2019);
+retorno caracteristicas; // Retorna 0: { IdCaracteristica: 7, DescrCaracteristica: ESCOLA, Modulo: Terreno, CodItem: 01, DescrItem: SIM, Exercicio: 2019, Valor: undefined, Fator: 1.15 }, 1: { IdCaracteristica: 7, DescrCaracteristica: ESCOLA, Modulo: Terreno, CodItem: 02, DescrItem: NÃO, Exercicio: 2019, Valor: undefined, Fator: 1.15 }
+```
+
+```csharp
+var descricao = "ESCOLA";
+var modulo = "Terreno";
+var caracteristicas = _CARACTERISTICA(descricao, modulo, 2019);
+retorno caracteristicas[0].Fator; // Retorna 1.15
+```
+
+#### _CARACTERISTICA_CODIGO
+
+A função `_CARACTERISTICA_CODIGO`, busca os dados de valor da característica conforme descrição, módulo, código, e opcionalmente exercício, informados.
+
+```csharp
+_CARACTERISTICA_CODIGO(descricao, modulo, codigo [, exercicio])
+```
+
+**Parâmetros**
+
+`descricao` Descrição da característica.  
+`modulo` Módulo da característica.  
+`codigo` Código do valor da característica.  
+`exercicio` (Opcional) Exercício do valor da característica, caso não informado utiliza o exercício atual.
+
+**Retornos**
+
+Lista de objetos, com cada item contendo IdCaracteristica, DescrCaracteristica, Modulo, CodItem, DescrItem, Exercicio, Valor e Fator.
+
+**Exemplos**
+
+```csharp
+var caracteristicas = _CARACTERISTICA_CODIGO("ESCOLA", "Terreno", "01", 2019);
+retorno caracteristicas; // Retorna 0: { IdCaracteristica: 7, DescrCaracteristica: ESCOLA, Modulo: Terreno, CodItem: 01, DescrItem: SIM, Exercicio: 2019, Valor: undefined, Fator: 1.15 }
+```
+
+```csharp
+var caracteristicas = _CARACTERISTICA_CODIGO("ESCOLA", "Terreno", "01", 2019);
+retorno caracteristicas[0].Fator; // Retorna 1.15
+```
+
+#### _CARACTERISTICATABELA
+
+A função `_CARACTERISTICATABELA`, busca os dados de valor da característica conforme tabela, descrição, e exercício informados, ou caso o exercício não seja informado retorna os dados da tabela informada.
+
+```csharp
+_CARACTERISTICATABELA(tabela, descricao [, exercicio])
+```
+
+**Parâmetros**
+
+`tabela` Tabela a consultar a característica.  
+`descricao` Descrição da característica.  
+`exercicio` (Opcional) Exercício da característica, caso não informado retorna os dados da tabela informada.
+
+**Retornos**
+
+Objeto, contendo IdCaracteristica, DescrCaracteristica, Modulo, CodItem, DescrItem, Exercicio, Valor e Fator, ou caso o exercício seja informado, retorna um objeto contendo as colunas da tabela consultada.
+
+**Exemplos**
+
+Consulta sem informar exercício.
+
+```csharp
+var caracteristica = _CARACTERISTICATABELA("FisicoCaracteristicas", "ESCOLA");
+retorno caracteristica; // Retorna { FisicoCaracteristicas.IdOrigem: 1, FisicoCaracteristicas.IdCaracteristica: 7, FisicoCaracteristicas.Modulo: Terreno, FisicoCaracteristicas.DescrCaracteristica: ESCOLA, FisicoCaracteristicas.Vlr: 01 }
+```
+
+Consulta sem informar exercício, extraindo propriedade.
+
+```csharp
+var caracteristica = _CARACTERISTICATABELA("FisicoCaracteristicas", "ESCOLA");
+retorno caracteristica["FisicoCaracteristicas.Vlr"]; // Retorna "01"
+```
+
+Consulta informando exercício.
+
+```csharp
+var caracteristica = _CARACTERISTICATABELA("FisicoCaracteristicas", "ESCOLA", 2019);
+retorno caracteristica; // Retorna { IdCaracteristica: 7, DescrCaracteristica: ESCOLA, Modulo: Terreno, CodItem: 01, DescrItem: SIM, Exercicio: 2019, Valor: Sem valor, Fator: 1.15 }
+```
+
+Consulta informando exercício, extraindo propriedade.
+
+```csharp
+var caracteristica = _CARACTERISTICATABELA("FisicoCaracteristicas", "ESCOLA", 2019);
+retorno caracteristica.Fator; // Retorna 1.15
+```
+
+#### _PARAMETRO
+
+A função `_PARAMETRO`, busca os dados de valor do parâmetro conforme nome, descrição, e opcionalmente exercício, informados.
+
+```csharp
+_PARAMETRO(nome, descricao [, exercicio])
+```
+
+**Parâmetros**
+
+`nome` Nome do parâmetro.  
+`descricao`  Descrição do parâmetro.  
+`exercicio` (Opcional) Exercício referente ao valor do parâmetro, caso não informado utiliza o exercício atual.
+
+**Retornos**
+
+Lista de objetos, com cada item contendo NomeParam, Descricao, Modulo, Codigo, Exercicio, Valor.
+
+**Exemplos**
+
+```csharp
+var parametros = _PARAMETRO("AliquotaINSS", "AliquotaINSS", 2016);
+retorno parametros; // Retorna 0: { NomeParam: AliquotaINSS, Descricao: AliquotaINSS, Codigo: undefined, Exercicio: 2016, Valor: 2,00 }
+```
+
+```csharp
+var parametros = _PARAMETRO("AliquotaINSS", "AliquotaINSS", 2016);
+retorno parametros[0].Valor; // Retorna "2,00"
+```
+
+#### _PARAMETRO_CODIGO
+
+A função `_PARAMETRO_CODIGO`, busca os dados de valor do parâmetro conforme nome, descrição, código, e opcionalmente exercício, informados.
+
+```csharp
+_PARAMETRO_CODIGO(nome, descricao, codigo [, exercicio])
+```
+
+**Parâmetros**
+
+`nome` Nome do parâmetro.  
+`descricao` Descrição do parâmetro.  
+`codigo` Código do valor do parâmetro.  
+`exercicio` (Opcional) Exercício referente ao valor do parâmetro, caso não informado utiliza o exercício atual.
+
+**Retornos**
+
+Lista de objetos, com cada item contendo NomeParam, Descricao, Modulo, Codigo, Exercicio, Valor.
+
+**Exemplos**
+
+```csharp
+var parametros = _PARAMETRO_CODIGO("LicencaVlrPorEmpregado", "Licenca Vlr Por Empregado", "1", 2015);
+retorno parametros; // Retorna 0: { NomeParam: LicencaVlrPorEmpregado, Descricao: Licenca Vlr Por Empregado, Codigo: 1, Exercicio: 2015, Valor: 1.0285575 }
+```
+
+```csharp
+var parametros = _PARAMETRO_CODIGO("LicencaVlrPorEmpregado", "Licenca Vlr Por Empregado", "1", 2015);
+retorno parametros[0].Valor; // Retorna "1.0285575"
+```
+
+#### _RETORNOVALOR
 
 A função `_RETORNOVALOR`, disponibiliza para o processamento pós execução o valor informado, junto a sua identificação, caso a mesma identificação seja utilizada nas fórmulas de um roteiro seu valor é sobrescrito pelo mais recente.
 
@@ -840,155 +1481,46 @@ A função `_RETORNOVALOR`, disponibiliza para o processamento pós execução o
 _RETORNOVALOR(nome, valor)
 ```
 
-Parâmetros:
+**Parâmetros**
 
-`nome` Identificação do valor.
-
+`nome` Identificação do valor.  
 `valor` Valor a ser retornado.
 
-Exemplo:
+**Retornos**
+
+Valor, equivalente ao valor especificado.
+
+**Exemplos**
 
 ```csharp
-_RETORNOVALOR("Nome", @Contribuintes.Nome);
-retorno;
-```
-
-### _CARACTERISTICA
-
-A função _CARACTERISTICA, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro campo, das características gerais do sistema.
-
-```csharp
-_CARACTERISTICA(descricao, modulo, campo [, exercicio])
-```
-
-Parâmetros:
-
-`descricao` Descrição da característica.
-
-`modulo` Modulo da característica.
-
-`campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
-
-`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o exercício atual.
-
-Exemplo:
-
-```csharp
-// Informando exercício
-var esgoto = _CARACTERISTICA("ESGOTO", "Ccm", "Valor", 2019);
-// Ou sem informar o exercício
-var esgotoAtual = _CARACTERISTICA("ESGOTO", "Ccm", "Valor");
-```
-
-### _PARAMETRO
-
-A função `_PARAMETRO`, através de consulta a base de dados retorna o conteúdo da coluna valor do Parâmetro Valor associado ao parâmetro informado.
-
-```csharp
-_PARAMETRO(nome, codigo [, exercicio])
-```
-
-Parâmetros:
-
-`text` Nome do parâmetro.
-
-`codigo`  Código do valor do parâmetro.
-
-`exercicio` (Opcional) Exercício referente ao parâmetro, caso não informado utiliza o exercício atual.
-
-Exemplo:
-
-```csharp
-// Informando exercício
-lista parametros = _PARAMETRO("ReferenciaBaixaFebrabanMovCxIt", 2019);
-// Ou sem informar o exercício
-lista parametrosAtual = _PARAMETRO("ReferenciaBaixaFebrabanMovCxIt");
-```
-
-### _CARACTERISTICATABELA
-
-A função `_CARACTERISTICATABELA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator da característica da tabela informada.
-
-```csharp
-_CARACTERISTICATABELA(tabela, descricao, coluna, campo [, exercicio])
-```
-
-Parâmetros:
-
-`tabela` Tabela a consultar a característica.
-
-`descricao` Descrição da característica.
-
-`coluna` Coluna de junção da tabela principal com a tabela de característica.
-
-`campo` Campo a se extrair o conteúdo. (VALOR ou FATOR)
-
-`exercicio` (Opcional) Exercício da característica, caso não informado utiliza o exercício atual.
-
-Exemplo:
-
-```csharp
-// Informando exercício
-var caracteristicas = _CARACTERISTICATABELA("FisicoCaracteristicas", "Planta de Valor Terreno", "IdFisico", "VALOR", 2019);
-// Ou sem informar o exercício
-var caracteristicasAtual = _CARACTERISTICATABELA("FisicoCaracteristicas", "Planta de Valor Terreno", "IdFisico", "VALOR");
-```
-
-### _ATIVIDADETABELA
-
-A função `_ATIVIDADETABELA`, retorna os valores requisitados, através de consulta da tabela Atividades, AtividadesVlrs e da tabela atividade de conexão informada.
-
-```csharp
-_ATIVIDADETABELA(tabela, descricao, principal_join, atividade_tabela_join, atividade_join, [, exercicio], campos[])
-```
-
-`tabela` Tabela a consultar a atividade.
-
-`descricao` Descrição da atividade.
-
-`principal_join` Coluna da tabela pricipal para realizar a junção com a tabela de atividade.
-
-`atividade_tabela_join` Coluna da tabela de atividade principal para realizar a junção com a tabela principal.
-
-`atividade_join` Coluna de junção com a tabela Atividades.
-
-`exercicio` (Opcional) Exercício da atividade, caso não informado utiliza o exercício atual.
-
-`campos` Lista de campos a se extrair o conteúdo, das tabelas Atividades, AtividadesVlrs e da tabela de atividade sendo pesquisada.
-
-Exemplo:
-
-```csharp
-// Informando exercício
-lista atividades = _ATIVIDADETABELA("CcmAtividades", "Atv Municipal", "ccm", "ccm", "IdAtividade", nulo, ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
-var atividades = atividadesAtual[0]["CcmAtividades.Exercicio"];
-// OU sem informar o exercício
-lista atividadesAtual = _ATIVIDADETABELA("CcmAtividades", "Atv Municipal", "ccm", "ccm", "IdAtividade", ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
-var exercicio = atividadesAtual[0]["CcmAtividades.Exercicio"];
+_RETORNOVALOR("Nome", "Nome teste");
+retorno; // Retorno valor de { "Nome": "Nome teste" }
 ```
 
 ___
 
-## Constantes de Suporte
+## 🔷 Constantes de Suporte
 
-As constantes de suporte são valores referentes ao registro sendo processado, assim se uma fórmula é feita para o Setor Origem Imobiliário, por exemplo, terá disponível os valores de Fisico, FisicoAreas, FisicoOutros, FacesdaQuadra e FacedaQuadraVlrs para realizar o cálculo, além dos resultados das fórmulas anteriores na ordem de execução, identificados por `@Roteiro` e valores externos referentes a execução identificados por `@Variavel`.
+As constantes de suporte são valores referentes ao registro sendo processado, assim se uma fórmula é feita para o Setor Origem Imobiliário, por exemplo, terá disponível os valores de Fisico, FisicoAreas e FisicoOutros, entre outros, para realizar o cálculo, além dos resultados das fórmulas anteriores na ordem de execução, identificados por `@Roteiro` e valores externos referentes a execução identificados por `@Variavel`.
 
 Constantes de suporte são identificadas pelo caractere '@' no início do identificador, e podem conter uma lista de dados, como por exemplo a utilização de dados de FisicoAreas no Setor Origem Imobiliário, já que um físico pode possuir diversas áreas associadas ao seu registro.
 
-Exemplo:
+**Exemplos**
+
+Utilizando propriedade Área Comum da tabela Físico.
 
 ```csharp
 retorno @Fisico.AreaComum;
 ```
 
-Exemplo como lista:
+Utilizando tabela relacionada Físico Áreas, na qual possui relação de muitos para um com Físico, portanto consulta através de lista.
 
 ```csharp
 var resultado = 0.25;
 var indice = 0;
 enquanto (indice < _CONT(@FisicoAreas)) {
     se (@FisicoAreas[indice].Area < 100) {
-        resultado = @FisicoAreas[indice].Area;
+        resultado += @FisicoAreas[indice].Area;
     }
     indice++;
 }
@@ -996,7 +1528,7 @@ enquanto (indice < _CONT(@FisicoAreas)) {
 retorno resultado;
 ```
 
-Exemplo com variável externa:
+Utilizando valor externo.
 
 ```csharp
 retorno @Variavel.Teste;
@@ -1006,24 +1538,24 @@ retorno @Variavel.Teste;
 
 É possível também utilizar o resultado de fórmulas anteriores, para apurar o resultado da fórmula atual, onde o acesso é realizado através da palavra chave `@Roteiro`.
 
-Exemplo:
+**Exemplos**
 
-Primeira Fórmula (`FormulaDecimal`):
+Primeira Fórmula, nomeada de `FormulaDecimal`.
 
 ```csharp
 var resultado = 10.5;
 retorno resultado;
 ```
 
-Segunda Fórmula:
+Segunda Fórmula.
 
 ```csharp
-retorno @Roteiro.FormulaDecimal * 2;
+retorno @Roteiro.FormulaDecimal * 2; // Retorna 21
 ```
 
-Exemplo com retorno de lista:
+Utilizando retorno de lista.
 
-Primeira Fórmula (`FormulaLista`):
+Primeira Fórmula, nomeada de `FormulaLista`:
 
 ```csharp
 lista resultado = [];
@@ -1033,17 +1565,17 @@ resultado[2].Taxa = 4.3;
 retorno resultado;
 ```
 
-Segunda Fórmula:
+Segunda Fórmula.
 
 ```csharp
 var resultado = 0;
-se (_CONT(@Roteiro.FormulaLista) > 0) {
+se (_CONT(@Roteiro.FormulaLista) > 0) { // Verificação se a lista contém itens
     resultado = 10 * @Roteiro.FormulaLista[0].Taxa;
 }
-retorno resultado;
+retorno resultado; // Retorna 21
 ```
 ___
 
-## Referências
+## 📘 Referências
 
 Esta definição teve como base para estruturação e definições a referência de linguagem do C#, disponível em <https://docs.microsoft.com/pt-br/dotnet/csharp/language-reference/>.
