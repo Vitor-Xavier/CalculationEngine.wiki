@@ -690,9 +690,46 @@ var valorEhNumero = _NUMERO(numero);
 retorno valorEhNumero; // Retorna verdadeiro
 ```
 
+#### _SUBTEXTO
+
+A função `_SUBTEXTO`, retorna um subconjunto de caracteres dentro do texto fornecido, a partir dos índices informados.
+
+```csharp
+_SUBTEXTO(texto, indiceInicial, indiceFinal)
+```
+
+**Parâmetros**
+
+`texto` Texto a se extrair o subconjunto de caracteres.  
+`indiceInicial` Índice inicial da extração de caracteres.  
+`indiceFinal` (Opcional) Índice final da extração de caracteres.
+
+**Retornos**
+
+Texto, equivalente ao subconjunto de caracteres do texto informado entre os índices fornecidos.
+
+**Exemplos**
+
+
+Sem informar índice final.
+
+```csharp
+var texto = "001.001.123";
+var subtexto = _SUBTEXTO(texto, 4);
+retorno subtexto; // Retorna "001.123"
+```
+
+Informando índice final.
+
+```csharp
+var texto = "001.001.123";
+var subtexto = _SUBTEXTO(texto, 4, 7);
+retorno subtexto; // Retorna "001"
+```
+
 #### _TERNARIO
 
-A função `_TERNARIO`, avalia a condição do primeiro parâmetro e em caso positivo retorna o segundo parâmetro, caso contrário retorna o terceiro
+A função `_TERNARIO`, avalia a condição do primeiro parâmetro e em caso positivo retorna o segundo parâmetro, caso contrário retorna o terceiro.
 
 ```csharp
 _TERNARIO(condicao, casoPositivo, casoNegativo)
@@ -1063,16 +1100,17 @@ retorno total; // Retorna 2
 
 #### _FILTRAR
 
-A função `_FILTRAR`, recebe como parâmetro uma lista, e retorna somente os itens que satisfazem a condição informada.
+A função `_FILTRAR`, recebe como parâmetro uma lista, e retorna somente as propriedades dos itens que satisfazem a condição informada.
 
 ```csharp
-_FILTRAR(lista, condicao)
+_FILTRAR(lista, condicao, selecao)
 ```
 
 **Parâmetros**
 
 `lista` Lista de valores a serem verificados.  
-`condicao` Condição para se realizar a operação.
+`condicao` Condição para se realizar a operação.  
+`selecao` Propriedades a serem retornadas, para cada item da lista.
 
 **Retornos**
 
@@ -1085,7 +1123,7 @@ var lista = [];
 lista[0].Valor = 10;
 lista[1].Valor = 12;
 lista[2].Valor = 14;
-var total = _FILTRAR(lista, x => x.Valor > 10);
+var total = _FILTRAR(lista, x => x.Valor > 10, x => { x.Valor });
 retorno total; // Retorna 0: { Valor: 12 }, 1: { Valor: 14 }
 ```
 
@@ -1169,16 +1207,17 @@ retorno min; // Retorna 10
 
 #### _PRIMEIRO
 
-A função `_PRIMEIRO`, recebe como parâmetro uma lista, e retorna somente o primeiro item que satisfaz a condição informada.
+A função `_PRIMEIRO`, recebe como parâmetro uma lista, e retorna somente as propriedades do primeiro item que satisfaz a condição informada.
 
 ```csharp
-_PRIMEIRO(lista, condicao)
+_PRIMEIRO(lista, condicao, selecao)
 ```
 
 **Parâmetros**
 
 `lista` Lista de valores a serem verificados.  
-`condicao` Condição para se realizar a operação.
+`condicao` Condição para se realizar a operação.  
+`selecao` Propriedades a serem retornadas.
 
 **Retornos**
 
@@ -1191,7 +1230,7 @@ var lista = [];
 lista[0].Valor = 10;
 lista[1].Valor = 12;
 lista[2].Valor = 14;
-var total = _PRIMEIRO(lista, x => x.Valor > 10);
+var total = _PRIMEIRO(lista, x => x.Valor > 10, x => { x.Valor });
 retorno total; // Retorna { Valor: 12 }
 ```
 
