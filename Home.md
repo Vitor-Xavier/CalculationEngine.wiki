@@ -1536,6 +1536,14 @@ _RETORNOVALOR("Nome", "Nome teste");
 retorno; // Retorno valor de { "Nome": "Nome teste" }
 ```
 
+A função retorno valor também é utilizada para complementar informações a serem processadas pelo Tributário, como a identificação da baixa e local de isenção em fórmulas configuradas para gerar isenção.
+
+```
+_RETORNOVALOR("FormulaIsencao1.IdBaixa", 1);
+_RETORNOVALOR("FormulaIsencao1.Local", 11);
+retorno; // Retorno valor de { "FormulaIsencao1.IdBaixa": 1, "FormulaIsencao1.Local": 11 }
+```
+
 ___
 
 ## 🔷 Constantes de Suporte
